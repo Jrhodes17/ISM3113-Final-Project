@@ -3,4 +3,4 @@ Features	Keyword product search; filters for category, price (under $50, $50–$
 How to try it	Open the Pages link. Search or filter the collection, add products to the comparison, and open Support to chat or send a request. Use “Sign in” or “Continue as guest,” and “Admin demo” to open the admin dashboard.
 Data and simulations	Prices and ratings are sample values. Per the page’s own notice, admin updates are saved only in this browser, and support conversations are messages sent from this browser. 
 Limitations	Prototype workspace: it needs server-side authentication and a shared database before use with real customers. Data entered in one browser will not appear on another device. Retailer links only open a search on the retailer’s site.
-Links	Live site: (https://jrhodes17.github.io/ISM3113-Final-Project/#categories)  |  Source: [working repository URL]
+Links	Live site: (https://jrhodes17.github.io/ISM3113-Final-Project/#categories)  |  Source: https://github.com/Jrhodes17/ISM3113-Final-Project
