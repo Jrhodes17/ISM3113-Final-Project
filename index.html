@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goodfind — Find it once. Compare it better.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">goodfind<span>.</span></a>
+      <nav>
+        <a class="active" href="#overview">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#support">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a class="email-link" href="mailto:support@goodfind.com">support@goodfind.com</a>
+        <button class="admin-launch" id="adminLaunch" type="button">Admin demo</button>
+        <button class="sign-in" id="signInButton" type="button">Sign in</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="shop-hero" id="overview">
+        <div class="shop-hero-copy">
+          <p class="eyebrow">Thoughtful finds, all in one place</p>
+          <h1>Find your next<br /><em>good thing.</em></h1>
+          <p>Search across the collection, compare what matters, then choose the right fit for you.</p>
+          <form class="shop-search" id="shopSearch">
+            <label class="sr-only" for="productSearch">Search products</label>
+            <input id="productSearch" type="search" placeholder="Try “headphones” or “desk lamp”" />
+            <button type="submit">Search <span>→</span></button>
+          </form>
+        </div>
+        <div class="hero-note">
+          <span class="hero-note-index">01 — FIND</span>
+          <p>Less scrolling.<br />Better choosing.</p>
+          <a href="#products">Explore the collection <span>↓</span></a>
+        </div>
+      </section>
+
+      <section class="shop-content" id="products">
+        <aside class="filters" id="categories">
+          <div class="filter-heading"><p class="eyebrow">Your shortlist</p><h2>Make it yours.</h2></div>
+          <label class="filter-label">Category
+            <select id="categoryFilter"><option value="all">All products</option></select>
+          </label>
+          <label class="filter-label">Price
+            <select id="priceFilter"><option value="all">Any price</option><option value="under50">Under $50</option><option value="50to150">$50–$150</option><option value="over150">$150 and up</option></select>
+          </label>
+          <label class="filter-label">Minimum rating
+            <select id="ratingFilter"><option value="0">Any rating</option><option value="4">4 stars & up</option><option value="4.5">4.5 stars & up</option></select>
+          </label>
+          <label class="filter-label">Sort by
+            <select id="sortFilter"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select>
+          </label>
+          <button class="clear-filter" id="clearFilters" type="button">Clear all filters</button>
+          <div class="filter-tip"><span>GOODFIND NOTE</span><p>Compare a few favourites side by side before you decide.</p></div>
+        </aside>
+        <div class="product-area">
+          <div class="collection-heading">
+            <div><p class="eyebrow">The collection</p><h2>Good finds, <em>well considered.</em></h2></div>
+            <p id="productCount" aria-live="polite"></p>
+          </div>
+          <div class="category-chips" id="categoryChips"></div>
+          <p class="product-source-note">Click a retailer name to search for that product on its site. Prices and ratings are samples; rental booking prices vary by location and dates.</p>
+          <div class="product-grid" id="productGrid"></div>
+          <p class="empty-products" id="emptyProducts" hidden>No products match those filters. Try broadening your search.</p>
+        </div>
+      </section>
+      <section class="compare-bar" id="compareBar" hidden>
+        <p><strong id="compareCount">0</strong> products selected</p>
+        <div><button id="clearCompare" type="button">Clear</button><button class="primary-button" id="compareOpen" type="button">Compare products <span>→</span></button></div>
+      </section>
+      <div class="compare-backdrop" id="compareBackdrop" aria-hidden="true">
+        <section class="compare-dialog" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+          <button class="auth-close" id="compareClose" type="button" aria-label="Close comparison">×</button>
+          <p class="eyebrow">Side by side</p><h2 id="compareTitle">Your comparison.</h2>
+          <div class="comparison-table-wrap" id="comparisonTable"></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="chat" aria-label="Support chat">
+      <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false">
+        <span class="chat-status"></span>
+        Support
+      </button>
+      <div class="chat-panel" id="chatPanel" aria-hidden="true">
+        <div class="chat-header">
+          <div><strong>Goodfind support</strong><span><i></i> Online</span></div>
+          <button id="chatClose" type="button" aria-label="Close chat">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot">Hi! How can we help you today?</div>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input type="text" placeholder="Write a message…" aria-label="Chat message" autocomplete="off" />
+          <button type="submit" aria-label="Send">→</button>
+        </form>
+      </div>
+    </aside>
+
+    <section class="support-strip" id="support">
+      <div>
+        <p>Need help with this project?</p>
+        <a href="mailto:support@goodfind.com">support@goodfind.com <span>→</span></a>
+      </div>
+      <button class="request-launch" id="requestLaunch" type="button">Send a support request</button>
+    </section>
+
+    <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true">
+      <section class="admin-dashboard" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <header class="admin-header">
+          <div>
+            <p class="auth-kicker">Goodfind workspace · demo mode</p>
+            <h2 id="adminTitle">Admin dashboard</h2>
+          </div>
+          <button class="admin-close" id="adminClose" type="button" aria-label="Close admin dashboard">×</button>
+        </header>
+        <p class="admin-notice">Prototype workspace: updates are saved only in this browser. Add server-side authentication and a shared database before using with real customers.</p>
+        <nav class="admin-tabs" aria-label="Admin sections">
+          <button class="selected" type="button" data-admin-tab="products">Products</button>
+          <button type="button" data-admin-tab="chats">Support chats <span id="chatBadge">0</span></button>
+          <button type="button" data-admin-tab="requests">Requests <span id="requestBadge">0</span></button>
+        </nav>
+        <section class="admin-view active" id="adminProducts">
+          <div class="admin-section-heading">
+            <div><h3>Product catalogue</h3><p>Add, update, and remove products.</p></div>
+            <button class="primary-button" id="addProduct" type="button">+ Add product</button>
+          </div>
+          <div class="product-table-wrap">
+            <table class="product-table">
+              <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock / options</th><th>Actions</th></tr></thead>
+              <tbody id="productRows"></tbody>
+            </table>
+          </div>
+          <form class="product-form" id="productForm" hidden>
+            <h4 id="productFormTitle">Add product</h4>
+            <input type="hidden" name="id" />
+            <label>Product name<input name="name" required maxlength="80" /></label>
+            <div class="form-pair">
+              <label>Category<input name="category" required maxlength="40" /></label>
+              <label>Price (USD)<input name="price" type="number" min="0" step="0.01" required /></label>
+            </div>
+            <div class="form-pair">
+              <label>Rating<input name="rating" type="number" min="0" max="5" step="0.1" required /></label>
+              <label>Stock quantity / rental options<input name="stock" type="number" min="0" step="1" required /></label>
+            </div>
+            <label>Description<input name="description" required maxlength="240" /></label>
+            <div class="form-actions"><button class="secondary-button" id="cancelProduct" type="button">Cancel</button><button class="primary-button" type="submit">Save product</button></div>
+          </form>
+        </section>
+        <section class="admin-view" id="adminChats">
+          <div class="admin-section-heading"><div><h3>Support conversations</h3><p>Customer messages sent from this browser.</p></div></div>
+          <div class="inbox-layout">
+            <div class="conversation-list" id="conversationList"></div>
+            <div class="conversation-detail">
+              <div class="conversation-title" id="conversationTitle">Choose a conversation</div>
+              <div class="admin-chat-messages" id="adminChatMessages"><p class="empty-state">No conversation selected yet.</p></div>
+              <form class="admin-reply-form" id="adminReplyForm"><input name="reply" placeholder="Reply to customer…" aria-label="Reply to customer" required /><button class="primary-button" type="submit">Send reply</button></form>
+            </div>
+          </div>
+        </section>
+        <section class="admin-view" id="adminRequests">
+          <div class="admin-section-heading"><div><h3>Support requests</h3><p>Review and update request status.</p></div></div>
+          <div class="requests-list" id="requestsList"></div>
+        </section>
+      </section>
+    </div>
+
+    <div class="request-backdrop" id="requestBackdrop" aria-hidden="true">
+      <form class="request-form" id="requestForm" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+        <button class="auth-close" id="requestClose" type="button" aria-label="Close request form">×</button>
+        <p class="auth-kicker">Customer support</p>
+        <h2 id="requestTitle">Send a request.</h2>
+        <label>Your name<input name="name" required maxlength="80" /></label>
+        <label>Email address<input name="email" type="email" required maxlength="120" /></label>
+        <label>How can we help?<textarea name="message" rows="4" required maxlength="1000"></textarea></label>
+        <button class="auth-submit" type="submit">Send request <span>→</span></button>
+        <p class="auth-status" id="requestStatus" role="status"></p>
+      </form>
+    </div>
+
+    <div class="auth-backdrop" id="authBackdrop" aria-hidden="true">
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="auth-close" id="authClose" type="button" aria-label="Close sign in">×</button>
+        <p class="auth-kicker">Goodfind account</p>
+        <h2 id="authTitle">Welcome back.</h2>
+        <form id="authForm">
+          <label>Email address<input type="email" name="email" placeholder="you@example.com" required /></label>
+          <label>Password<input type="password" name="password" placeholder="Enter your password" minlength="4" required /></label>
+          <button class="auth-submit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="guest-button" id="guestButton" type="button">Continue as guest <span>→</span></button>
+        <p class="auth-status" id="authStatus" role="status"></p>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <a class="brand" href="#">goodfind<span>.</span></a>
+      <p>Find it once. Compare it better.</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
